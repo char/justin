@@ -5,7 +5,7 @@
   "license": "Unlicense",
   "lint": {
     "rules": {
-      "exclude": ["ban-types", "no-explicit-any"]
+      "exclude": ["ban-types", "no-explicit-any", "no-import-prefix"]
     }
   }
 }
