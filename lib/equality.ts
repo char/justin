@@ -74,7 +74,10 @@ const compilers: CompilerMap = {
     `;
   },
   union: (_c, _s) => {
-    throw new Error("generating equality functions for bare unions is not yet supported");
+    // this is a hard problem because it involves figuring out if both objects are
+    // instantiations of the same underlying type (so that we can defer to _its_ equality func)
+    // we could maybe defer to a generic deepEqual(a, b) i guess but that's slowww
+    throw new Error("generating equality functions for bare unions is not supported");
   },
   "d-union": (ctx, schema) => {
     return ir`
