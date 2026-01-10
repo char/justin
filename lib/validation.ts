@@ -66,7 +66,8 @@ const compilers: CompilerMap = {
       ${schema.schemas.flatMap((subschema, index) => {
         const subcompiler = findCompiler(subschema.type);
         const subctx = { ...ctx, path: [...ctx.path, "[", literal(index), "]"] };
-        return subcompiler(subctx, subschema).flatMap(it => (it === value ? ir`${value}[${literal(index)}]` : it));
+        const r = subcompiler(subctx, subschema).flatMap(it => (it === value ? ir`${value}[${literal(index)}]` : it));
+        return [...r, "\n"];
       })}
     }`;
   },
@@ -163,6 +164,8 @@ export function compile<Schema extends AnySchema>(schema: Schema): SchemaValidat
   source.push(ir.join(""));
   source.push(`if (${errors}.length) return { errors: ${errors} }`);
   source.push(`return { value }`);
+
+  // console.debug(`const validate = (userData) => (value) => { ${source.join("\n")} }`);
 
   const outer = new Function("userData", `return value => { ${source.join("\n")} }`);
   const inner = outer(ctx.userData);
