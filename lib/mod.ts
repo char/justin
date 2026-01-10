@@ -71,7 +71,7 @@ type InferTuple<Schemas extends readonly AnySchema[]> =
     ? [Infer<S>, ...InferTuple<Rest>]
     : [];
 /** represents a tuple whose contents are represented by individual subschemas */
-export interface TupleSchema<Subschemas extends readonly AnySchema[] = AnySchema[]> {
+export interface TupleSchema<Subschemas extends readonly AnySchema[] = readonly AnySchema[]> {
   readonly type: "tuple";
   readonly schemas: Subschemas;
   readonly [underlyingType]?: [InferTuple<Subschemas>];
@@ -82,7 +82,7 @@ export const tuple = <const Subschemas extends readonly AnySchema[]>(
 ): TupleSchema<Subschemas> => ({ type: "tuple", schemas });
 
 /** represents a union type, whose constituent types are defined by Subschemas */
-export interface UnionSchema<Subschemas extends readonly AnySchema[] = AnySchema[]> {
+export interface UnionSchema<Subschemas extends readonly AnySchema[] = readonly AnySchema[]> {
   readonly type: "union";
   readonly schemas: Subschemas;
   readonly [underlyingType]?: [Infer<Subschemas[number]>];
@@ -131,7 +131,7 @@ export const obj = <const Shape extends Record<string, AnySchema>>(shape: Shape)
 });
 
 /** represents a discriminated union of object types */
-export interface DiscriminatedUnionSchema<Subschemas extends readonly ObjectSchema[] = ObjectSchema[]> {
+export interface DiscriminatedUnionSchema<Subschemas extends readonly ObjectSchema[] = readonly ObjectSchema[]> {
   readonly type: "d-union";
   readonly discriminant: string;
   readonly schemas: Subschemas;
@@ -201,5 +201,5 @@ export const custom = <T>(
   equality,
 });
 
-export * as validation from "./validation.ts";
 export * as equality from "./equality.ts";
+export * as validation from "./validation.ts";
