@@ -10,5 +10,6 @@
   },
   "publish": {
     "include": ["lib/", "deno.json", "README.md"]
-  }
+  },
+  "lock": false
 }
