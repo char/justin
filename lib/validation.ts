@@ -105,7 +105,8 @@ const compilers: CompilerMap = {
   "d-union": (ctx, schema) => {
     const suberrors = nextLocal(ctx);
     const suberror = nextLocal(ctx);
-    return ir`switch (${value}${traversal(schema.discriminant)}) {
+    return ir`if (typeof ${value} !== "object" || ${value} === null || Array.isArray(${value})) ${emitError(ctx, "must be object")};
+      else switch (${value}${traversal(schema.discriminant)}) {
       ${schema.schemas.flatMap(subschema => {
         const key = subschema.shape[schema.discriminant] as LiteralSchema<any>;
         if (key.type !== "literal") throw new Error("union discriminant must be a LiteralSchema");
