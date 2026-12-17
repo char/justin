@@ -101,7 +101,7 @@ const compilers: CompilerMap = {
     if (!schema.equality) throw new Error("unresolvable custom schema");
     const eq = nextLocal(ctx);
     ctx.userData[eq] = schema.equality;
-    return ir`if (!${userData}${traversal(eq)}) return false;`;
+    return ir`if (!${userData}${traversal(eq)}(${valueA}, ${valueB})) return false;`;
   },
 };
 
