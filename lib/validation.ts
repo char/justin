@@ -88,7 +88,7 @@ const compilers: CompilerMap = {
   },
   object: (ctx, schema) => {
     return ir`
-      if (typeof ${value} !== "object" || ${value} === null) {
+      if (typeof ${value} !== "object" || ${value} === null || Array.isArray(${value})) {
         ${emitError(ctx, "must be object")};
       } else {
         ${Object.entries(schema.shape).flatMap(([key, subschema]) => {
