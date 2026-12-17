@@ -34,7 +34,7 @@ export function literal(value: unknown): string {
 
 /** traverse from object to property */
 export function traversal(key: string): string {
-  if (key.match(/[$_\p{ID_Start}][$\p{ID_Continue}]*/u)) return `.${key}`;
+  if (key.match(/^[$_\p{ID_Start}][$\p{ID_Continue}]*$/u)) return `.${key}`;
   return `[${literal(key)}]`;
 }
 
