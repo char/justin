@@ -32,6 +32,10 @@ export function literal(value: unknown): string {
   return s;
 }
 
+/** escape a string for inclusion in a template literal */
+const templateLiteralChunk = (s: string): string =>
+  literal(s).slice(1, -1).replace(/`|\$\{/g, c => "\\" + c);
+
 /** traverse from object to property */
 export function traversal(key: string): string {
   if (key.match(/^[$_\p{ID_Start}][$\p{ID_Continue}]*$/u)) return `.${key}`;
@@ -62,7 +66,7 @@ export const renderTemplateString = <IR>(pieces: TemplateStringPiece<IR>[]): (IR
     if (typeof piece === "string") literalRun.push(piece);
     else {
       if (literalRun.length) {
-        expr.push(literal(literalRun.join("")).slice(1, -1));
+        expr.push(templateLiteralChunk(literalRun.join("")));
         literalRun.length = 0;
       }
       expr.push("${");
@@ -70,7 +74,7 @@ export const renderTemplateString = <IR>(pieces: TemplateStringPiece<IR>[]): (IR
       expr.push("}");
     }
   }
-  if (literalRun.length) expr.push(literal(literalRun.join("")).slice(1, -1));
+  if (literalRun.length) expr.push(templateLiteralChunk(literalRun.join("")));
   expr.unshift("`");
   expr.push("`");
 
