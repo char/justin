@@ -34,7 +34,8 @@ const findCompiler = (type: string): SchemaCompiler => {
   return compilers[type as keyof CompilerMap] as SchemaCompiler;
 };
 const compilers: CompilerMap = {
-  number: (ctx, _n) => ensureTypeof(ctx, "number"),
+  number: (ctx, _n) =>
+    ir`if (typeof ${value} !== "number") ${emitError(ctx, "must be type 'number'")}; else if (!Number.isFinite(${value})) ${emitError(ctx, "must be a finite number")}`,
   string: (ctx, _s) => ensureTypeof(ctx, "string"),
   boolean: (ctx, _s) => ensureTypeof(ctx, "boolean"),
   unknown: (_ctx, _u) => [],
