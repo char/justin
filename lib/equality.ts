@@ -36,7 +36,7 @@ const compilers: CompilerMap = {
     // prettier-ignore
     return ir`
       if (${valueA}.length !== ${valueB}.length) return false;
-      for (let ${idx} = 0; ${idx} < ${valueA}.length; idx++) {
+      for (let ${idx} = 0; ${idx} < ${valueA}.length; ${idx}++) {
         ${subcompiler(ctx, schema.subschema)
           .flatMap(it => (it === valueA || it === valueB) ? ir`${it}[${idx}]` : it)}
       }
