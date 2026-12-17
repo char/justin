@@ -59,10 +59,8 @@ const compilers: CompilerMap = {
     }`;
   },
   tuple: (ctx, schema) => {
-    const item = nextLocal(ctx);
-
-    return ir`if (!Array.isArray(${value})) ${emitError(ctx, "must be an array")}; else {
-      let ${item};
+    return ir`if (!Array.isArray(${value})) ${emitError(ctx, "must be an array")};
+      else if (${value}.length !== ${literal(schema.schemas.length)}) ${emitError(ctx, `must have length ${schema.schemas.length}`)}; else {
       ${schema.schemas.flatMap((subschema, index) => {
         const subcompiler = findCompiler(subschema.type);
         const subctx = { ...ctx, path: [...ctx.path, "[", literal(index), "]"] };

@@ -44,6 +44,7 @@ const compilers: CompilerMap = {
   },
   tuple: (ctx, schema) => {
     return ir`
+      if (${valueA}.length !== ${literal(schema.schemas.length)} || ${valueB}.length !== ${literal(schema.schemas.length)}) return false;
       ${schema.schemas.flatMap((subschema, index) => {
         const subcompiler = findCompiler(subschema.type);
         return subcompiler(ctx, subschema).flatMap(it =>
